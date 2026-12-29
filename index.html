@@ -185,7 +185,7 @@ related: false
   <section class="rt-section rt-latest" aria-labelledby="rt-home-latest">
     <div class="rt-section-head"><h2 id="rt-home-latest"><svg class="rt-i" aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1" stroke-width="2.5"/></svg>Latest posts</h2><a class="rt-all" href="{{ '/blogs/' | relative_url }}">All posts <svg class="rt-i" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
     <ul class="rt-stories">
-    {% for post in site.posts limit:4 %}
+    {% for post in site.posts limit:6 %}
       {% include rt-post.html entry=post %}
     {% else %}
       <li>New posts will appear here.</li>
