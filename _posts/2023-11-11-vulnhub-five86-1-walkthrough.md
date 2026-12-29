@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: single
 author_profile: true
 title: Vulnhub Five86 1 Walkthrough 
 date: 2023-11-11
