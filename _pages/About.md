@@ -123,7 +123,200 @@ related: false
     </li>
   </ol>
 </section>
+<!-- Training & Knowledge Sharing -->
+<section class="rt-section" aria-labelledby="rt-training">
+  <div class="rt-section-head">
+    <h2 id="rt-training">
+      <svg class="rt-i" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 10l10-5 10 5-10 5-10-5Z"/>
+        <path d="M6 12v5c3 3 9 3 12 0v-5M22 10v7"/>
+      </svg>
+      Training &amp; Knowledge Sharing
+    </h2>
+  </div>
 
+  <style>
+    #rt-bio #rt-training-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    #rt-bio #rt-training-cards .rt-specialty {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: linear-gradient(145deg, var(--tint), #152232 85%);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    #rt-bio #rt-training-cards .rt-specialty:hover {
+      transform: translateY(-4px);
+      border-color: var(--shine);
+    }
+
+    #rt-bio .rt-training-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    #rt-bio .rt-training-badge {
+      color: var(--shine);
+      background: #ffffff08;
+      border: 1px solid #ffffff20;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    #rt-bio #rt-training-cards h3 {
+      margin: 20px 0 7px;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    #rt-bio #rt-training-cards .rt-training-org {
+      color: var(--shine);
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    #rt-bio #rt-training-cards .rt-training-desc {
+      color: #bfd0e1;
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    #rt-bio #rt-training-cards .rt-training-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: auto;
+      padding: 11px 16px;
+      border: 1px solid #ffffff25;
+      border-radius: 9px;
+      background: #ffffff06;
+      color: var(--shine);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    #rt-bio #rt-training-cards .rt-training-link:hover {
+      background: #ffffff0e;
+      border-color: var(--shine);
+    }
+
+    @media (max-width: 760px) {
+      #rt-bio #rt-training-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      #rt-bio #rt-training-cards .rt-specialty {
+        padding: 20px;
+      }
+
+      #rt-bio #rt-training-cards h3 {
+        font-size: 20px;
+      }
+    }
+  </style>
+
+  <ul class="rt-interests" id="rt-training-cards">
+    <li class="rt-specialty" style="--shine:#70ebd5; --tint:#10313a">
+      <div class="rt-training-top">
+        <span class="rt-seal">
+          <svg class="rt-i" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8h18L12 3 3 8Z"/>
+            <path d="M5 11v7M10 11v7M14 11v7M19 11v7"/>
+            <path d="M3 18h18M2 21h20"/>
+          </svg>
+        </span>
+        <span class="rt-training-badge">
+          Government Initiative
+        </span>
+      </div>
+      <h3>Cybersecurity Trainer</h3>
+      <p class="rt-training-org">
+        EDGE Project · Government of Bangladesh
+      </p>
+      <p class="rt-training-desc">
+        Served as a Cybersecurity Trainer under the Government of
+        Bangladesh’s Enhancing Digital Government and Economy (EDGE)
+        Project. Contributed to national cybersecurity skills development
+        by translating industry knowledge and practical experience into
+        accessible, career-focused technical training.
+      </p>
+      <a class="rt-training-link"
+         href="https://lnkd.in/p/g5KJpqU5"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="View EDGE Project training on LinkedIn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.57h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46C23.21 24 24 23.23 24 22.27V1.73C24 .77 23.21 0 22.23 0z"/>
+        </svg>
+        View on LinkedIn
+        <svg class="rt-i" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17 17 7M7 7h10v10"/>
+        </svg>
+      </a>
+    </li>
+    <li class="rt-specialty" style="--shine:#ffcf82; --tint:#382b24">
+      <div class="rt-training-top">
+        <span class="rt-seal">
+          <svg class="rt-i" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 10l10-5 10 5-10 5Z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            <path d="M22 10v7"/>
+            <circle cx="22" cy="18" r="1"/>
+          </svg>
+        </span>
+        <span class="rt-training-badge">
+          50 Hours of Training
+        </span>
+      </div>
+      <h3>Cybersecurity Workshop</h3>
+      <p class="rt-training-org">
+        Southeast University · Bangladesh
+      </p>
+      <p class="rt-training-desc">
+        Delivered 50 hours of hands-on cybersecurity workshops at
+        Southeast University, helping students connect academic concepts
+        with real-world security challenges. Also conducted technical
+        workshops and seminars at other academic institutions, sharing
+        practical insights from my professional experience.
+      </p>
+      <a class="rt-training-link"
+         href="https://lnkd.in/p/geJNNgVU"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="View Southeast University workshop on LinkedIn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.57h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46C23.21 24 24 23.23 24 22.27V1.73C24 .77 23.21 0 22.23 0z"/>
+        </svg>
+        View on LinkedIn
+        <svg class="rt-i" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17 17 7M7 7h10v10"/>
+        </svg>
+      </a>
+    </li>
+
+  </ul>
+</section>
   <section class="rt-section" aria-labelledby="rt-certifications">
     <div class="rt-section-head"><h2 id="rt-certifications"><svg class="rt-i" aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="7"/><path d="m8 15-1.7 7 5.7-2.9 5.7 2.9-1.7-7M9.6 9.1l1.7 1.8 3.3-3.6"/></svg>Certifications</h2></div>
     <ul class="rt-credentials">
