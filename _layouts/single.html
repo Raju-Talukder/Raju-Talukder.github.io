@@ -1,87 +1,191 @@
 ---
 layout: default
 ---
-
-{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
-  {% include page__hero.html %}
-{% elsif page.header.video.id and page.header.video.provider %}
-  {% include page__hero_video.html %}
+{% if page.collection == 'posts' %}
+  {% assign rt_short = site.data.rt_titles[page.url] %}
+  {% assign rt_display = page.article_title | default: page.card_title | default: rt_short | default: page.title %}
+  {% assign rt_parts = rt_display | split: ' — ' %}
+  {% assign rt_title = rt_parts | first | strip_html %}
+  {% assign rt_subtitle = rt_parts | shift | join: ' — ' | strip_html %}
+  {% assign rt_group = page.categories | first %}
+  {% assign rt_speed = site.words_per_minute | default: 200 | plus: 0 | at_least: 1 %}
+  {% assign rt_minutes = content | strip_html | number_of_words | plus: rt_speed | minus: 1 | divided_by: rt_speed | at_least: 1 %}
+  {% assign rt_author = site.author.name | default: site.name | default: site.title %}
+  {% assign rt_avatar = site.author.avatar | default: '/assets/images/author/avatar.jpeg' %}
+  {% assign rt_url = page.url | absolute_url %}
+  {% assign rt_blog = '/blogs/' | relative_url %}
+  {% assign rt_date = page.last_modified_at | default: page.date %}
+  {% assign rt_length = rt_title | size %}
+  <link rel="stylesheet" href="{{ '/assets/css/rt-article.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/rt-article.js' | relative_url }}"></script>
+  <main id="main" class="rt-reader" tabindex="-1">
+    <article id="rt-article" itemscope itemtype="https://schema.org/BlogPosting" data-url="{{ rt_url | escape }}" data-archive="{{ rt_blog | escape }}" data-toc="{{ page.toc }}"{% if page.locale %} lang="{{ page.locale | escape }}"{% endif %}>
+      <meta itemprop="headline" content="{{ page.title | strip_html | escape_once }}">
+      <meta itemprop="url" content="{{ rt_url | escape }}">
+      <meta itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">
+      {% if page.last_modified_at %}<meta itemprop="dateModified" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
+      {% if page.header.overlay_image %}<meta itemprop="image" content="{{ page.header.overlay_image | absolute_url | escape }}">{% endif %}
+      <div class="ar-progress" aria-hidden="true" hidden><span></span></div>
+      <header class="ar-hero" id="rt-top">
+        <div class="ar-info">
+          <div class="ar-crumb">
+            <a href="{{ rt_blog }}"><svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All posts</a>
+            {% if rt_group %}<span aria-hidden="true">/</span><a class="ar-category" href="{{ rt_blog }}#{{ rt_group | uri_escape }}">{{ rt_group | replace: '-', ' ' | escape }}</a>{% endif %}
+          </div>
+          <h1 id="page-title"{% if rt_length > 22 %} class="ar-long"{% endif %}>{{ rt_title | escape_once }}<span aria-hidden="true"></span></h1>
+          {% if rt_subtitle != empty %}<p class="ar-subtitle">{{ rt_subtitle | escape_once }}</p>{% endif %}
+          <div class="ar-meta">
+            <a href="{{ '/about/' | relative_url }}" itemprop="author" itemscope itemtype="https://schema.org/Person">
+              <img src="{{ rt_avatar | relative_url }}" width="36" height="36" alt=""><span itemprop="name">{{ rt_author | escape }}</span>
+            </a>
+            <span><svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M8 3v4m8-4v4M3 10h18"/></svg> <time datetime="{{ rt_date | date_to_xmlschema }}">{% if page.last_modified_at %}Updated {% endif %}{{ rt_date | date: '%b %-d, %Y' }}</time></span>
+            <span><svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg> {{ rt_minutes }} min read</span>
+          </div>
+        </div>
+        <svg class="ar-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 310" fill="none" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="ar-edge" x1="0" y1=".1" x2="1" y2=".8"><stop stop-color="#e2ffff"/><stop offset=".37" stop-color="#6bfde0"/><stop offset=".74" stop-color="#1facb0"/><stop offset="1" stop-color="#80acff"/></linearGradient>
+  <linearGradient id="ar-side" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#239695"/><stop offset=".49" stop-color="#143d56"/><stop offset=".51" stop-color="#205778"/><stop offset="1" stop-color="#11253c"/></linearGradient>
+  <linearGradient id="ar-glass" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#217276"/><stop offset=".55" stop-color="#13334b"/><stop offset="1" stop-color="#111f37"/></linearGradient>
+  <radialGradient id="ar-aura"><stop stop-color="#42e7cb" stop-opacity=".44"/><stop offset="1" stop-color="#36bec4" stop-opacity="0"/></radialGradient>
+  <pattern id="ar-dot" patternUnits="userSpaceOnUse" width="16" height="16"><circle cx="1" cy="1" r=".8" fill="#7beadf" opacity=".43"/></pattern>
+ </defs>
+ <ellipse cx="234" cy="160" rx="205" ry="150" fill="url(#ar-aura)"/>
+ <ellipse cx="236" cy="160" rx="222" ry="149" fill="url(#ar-dot)" opacity=".7"/>
+ <g stroke="#79e2e0" stroke-width="1">
+  <ellipse cx="226" cy="151" rx="197" ry="99" stroke-dasharray="2 6" transform="rotate(-18 226 151)" opacity=".55"/>
+  <ellipse cx="222" cy="156" rx="212" ry="76" transform="rotate(16 222 156)" opacity=".28"/>
+  <path d="M12 173h49l18-18h42m-84 51h50l23-23h24m290-95h-48l-27 27h-34m144 68h-46l-25-25h-45M67 95h26l18 18h43" opacity=".45"/>
+  <path d="M80 55h11m-5.5-5.5v11M365 237h11m-5.5-5.5v11M32 137h9m-4.5-4.5v9M339 34h9m-4.5-4.5v9" stroke-width="1.6"/>
+ </g>
+ <g fill="#82fae6"><circle cx="37" cy="206" r="3.4"/><circle cx="37" cy="206" r="9" opacity=".15"/><circle cx="410" cy="115" r="3"/><circle cx="424" cy="88" r="3"/><circle cx="424" cy="88" r="8" opacity=".1"/><circle cx="67" cy="95" r="2.5"/><circle cx="387" cy="157" r="3.5"/></g>
+ <g stroke-linejoin="round">
+  <path d="m109 223 117-59 120 59-119 61Z" stroke="#69e4e0" opacity=".4" stroke-dasharray="3 6"/>
+  <path d="m112 199 115-54 115 54v13l-115 58-115-58Z" fill="url(#ar-side)" stroke="#538bb8" stroke-width="1.3"/>
+  <path d="m112 199 115-55 115 55-115 57Z" fill="#16344b" stroke="url(#ar-edge)" stroke-width="1.7"/>
+  <path d="m123 178 104-51 103 51v12l-103 52-104-52Z" fill="url(#ar-side)" stroke="#47cbb9" stroke-width="1.5"/>
+  <path d="m123 178 104-51 103 51-103 51Z" fill="url(#ar-glass)" stroke="url(#ar-edge)" stroke-width="2"/>
+  <path d="m148 179 79-39 79 39-79 39Z" stroke="#71ffe8" stroke-opacity=".45"/>
+  <path d="m133 216 39 19m-35-46 17 9m126 38 41-20" stroke="#87f7e5" stroke-width="2.4" stroke-linecap="round"/>
+ </g>
+ <g transform="translate(130 58) skewY(-8)">
+  <rect x="8" y="5" width="196" height="139" rx="15" fill="#173a52" stroke="#638fbb" stroke-width="1.7"/>
+  <rect width="197" height="139" rx="15" fill="url(#ar-glass)" stroke="url(#ar-edge)" stroke-width="3.1"/>
+  <path d="M2 31h193M13 31h122" stroke="#6de4d4" stroke-opacity=".57"/>
+  <g fill="#8fffe2"><circle cx="17" cy="16" r="3.5"/><circle cx="30" cy="16" r="3.5" opacity=".74"/><circle cx="43" cy="16" r="3.5" opacity=".48"/></g>
+  <path d="M21 55 39 70 21 84m26 1h26" stroke="#9bffed" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M24 106h53m10 0h14m-77 13h31m9 0h76" stroke="#5fb6c1" stroke-width="4.5" opacity=".69" stroke-linecap="round"/>
+  <path d="M98 2h83q14 0 14 14v77Z" fill="#88d5fb" opacity=".07"/>
+ </g>
+ <g transform="translate(272 126) skewY(12)">
+  <rect x="5" y="3" width="86" height="73" rx="11" fill="#20506a" stroke="#5d92c1"/>
+  <rect width="86" height="73" rx="11" fill="#133348" stroke="url(#ar-edge)" stroke-width="2.2"/>
+  <path d="m29 26-12 11 12 11m27-22 12 11-12 11m-8-30-11 37" stroke="#79f8df" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+</svg>
+      </header>
+      <div class="ar-shell">
+        <aside class="ar-rail" aria-label="Article navigation" hidden>
+          <div class="ar-pin">
+            <details class="ar-toc" open>
+              <summary><svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg> <span>{{ page.toc_label | default: 'On this page' | escape }}</span><svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav aria-label="Table of contents"><ol></ol></nav>
+            </details>
+            <div class="ar-tools">
+              <button type="button" data-copy-link><svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5.5 5.5 0 0 0 8.2.3l2.3-2.5a5.2 5.2 0 0 0-7.4-7.3L11 5.6M14 11a5.5 5.5 0 0 0-8.2-.3l-2.3 2.5a5.2 5.2 0 0 0 7.4 7.3l2.1-2.1"/></svg><span>Copy link</span></button>
+              <a href="#rt-top"><svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> Top</a>
+            </div>
+          </div>
+        </aside>
+        <div class="ar-column">
+          <div class="ar-body" itemprop="articleBody">
+            {{ content }}
+          </div>
+          {% if page.link %}<a class="ar-source" href="{{ page.link | escape }}">Original source <svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>{% endif %}
+          <div class="ar-end">
+            {% if page.categories.size > 0 or page.tags.size > 0 %}
+            <div class="ar-labels">
+              {% for category in page.categories %}<a href="{{ rt_blog }}#{{ category | uri_escape }}">{{ category | replace: '-', ' ' | escape }}</a>{% endfor %}
+              {% for tag in page.tags %}<span>#{{ tag | escape }}</span>{% endfor %}
+            </div>
+            {% endif %}
+            {% if page.share %}
+            <div class="ar-share">
+              <button type="button" data-copy-link hidden><svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5.5 5.5 0 0 0 8.2.3l2.3-2.5a5.2 5.2 0 0 0-7.4-7.3L11 5.6M14 11a5.5 5.5 0 0 0-8.2-.3l-2.3 2.5a5.2 5.2 0 0 0 7.4 7.3l2.1-2.1"/></svg><span>Copy link</span></button>
+              <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ rt_url | url_encode }}" rel="noopener noreferrer" target="_blank" aria-label="Share on LinkedIn">LinkedIn <svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://twitter.com/intent/tweet?url={{ rt_url | url_encode }}&amp;text={{ page.title | strip_html | url_encode }}" rel="noopener noreferrer" target="_blank" aria-label="Share on X">X <svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+            {% endif %}
+          </div>
+          <a class="ar-author" href="{{ '/about/' | relative_url }}">
+            <img src="{{ rt_avatar | relative_url }}" width="50" height="50" alt="" loading="lazy">
+            <span><strong>{{ rt_author | escape }}</strong><small>{{ site.author.bio | default: 'Cybersecurity Engineer' | escape }}</small></span>
+            <span>About me <svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+          </a>
+          {% if page.previous or page.next %}
+          <nav aria-label="Adjacent posts" class="ar-adjacent">
+            {% if page.previous %}
+              {% assign rt_prev = page.previous %}
+              {% assign prev_name = site.data.rt_titles[rt_prev.url] %}
+              <a href="{{ rt_prev.url | relative_url }}"><small><svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Previous post</small>{{ rt_prev.card_title | default: prev_name | default: rt_prev.title | strip_html | escape_once }}</a>
+            {% endif %}
+            {% if page.next %}
+              {% assign rt_next = page.next %}
+              {% assign next_name = site.data.rt_titles[rt_next.url] %}
+              <a href="{{ rt_next.url | relative_url }}"><small>Next post <svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>{{ rt_next.card_title | default: next_name | default: rt_next.title | strip_html | escape_once }}</a>
+            {% else %}
+              <a href="{{ rt_blog }}"><small>Archive <svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>Browse all posts</a>
+            {% endif %}
+          </nav>
+          {% endif %}
+          {% if page.related %}
+            {% assign rt_recs = site.related_posts | default: site.posts %}
+            {% capture rt_suggestions %}{% assign rt_n = 0 %}{% for story in rt_recs limit: 8 %}
+              {% unless story.url == page.url or story.url == page.previous.url or story.url == page.next.url %}
+                {% assign rec_name = site.data.rt_titles[story.url] %}
+                <a href="{{ story.url | relative_url }}"><span>{{ story.card_title | default: rec_name | default: story.title | strip_html | escape_once }}</span><svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                {% assign rt_n = rt_n | plus: 1 %}
+                {% if rt_n == 2 %}{% break %}{% endif %}
+              {% endunless %}
+            {% endfor %}{% endcapture %}
+            {% if rt_n > 0 %}<section class="ar-more" aria-labelledby="rt-more-title"><h2 id="rt-more-title">Keep reading</h2>{{ rt_suggestions }}</section>{% endif %}
+          {% endif %}
+          {% if site.comments.provider and page.comments and jekyll.environment == 'production' %}
+            <div class="ar-discussion">{% include comments.html %}</div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="ar-sr" role="status" aria-live="polite"></div>
+      <dialog class="ar-viewer" aria-label="Enlarged image">
+        <div class="ar-viewer-bar"><button type="button" data-zoom>Actual size</button><button type="button" data-close aria-label="Close image" autofocus><svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+        <div class="ar-frame"><img alt=""></div>
+      </dialog>
+    </article>
+  </main>
+{% else %}
+  {% comment %}Non-post pages using single keep the standard theme presentation.{% endcomment %}
+  {% if page.header.overlay_color or page.header.overlay_image or page.header.image %}{% include page__hero.html %}{% elsif page.header.video.id and page.header.video.provider %}{% include page__hero_video.html %}{% endif %}
+  {% if page.breadcrumbs or site.breadcrumbs and page.breadcrumbs != false %}{% include breadcrumbs.html %}{% endif %}
+  <div id="main" role="main">
+    {% include sidebar.html %}
+    <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+      <div class="page__inner-wrap">
+        {% unless page.header.overlay_color or page.header.overlay_image %}
+          <header><h1 id="page-title" class="page__title" itemprop="headline">{{ page.title | escape_once }}</h1>{% include page__meta.html %}</header>
+        {% endunless %}
+        <section class="page__content" itemprop="text">
+          {% if page.toc %}<aside class="sidebar__right{% if page.toc_sticky %} sticky{% endif %}"><nav class="toc">
+            <header><h4 class="nav__title">{{ page.toc_label | default: 'On this page' | escape }}</h4></header>
+            {% include toc.html html=content class="toc__menu" sanitize=true skip_no_ids=true %}
+          </nav></aside>{% endif %}
+          {{ content }}
+          {% if page.link %}<p><a class="btn btn--primary" href="{{ page.link | escape }}">Direct link</a></p>{% endif %}
+        </section>
+        <footer class="page__meta">{% include page__taxonomy.html %}{% include page__date.html %}</footer>
+        {% if page.share %}{% include social-share.html %}{% endif %}
+        {% include post_pagination.html %}
+        {% if site.comments.provider and page.comments and jekyll.environment == 'production' %}{% include comments.html %}{% endif %}
+      </div>
+    </article>
+  </div>
 {% endif %}
-
-{% assign breadcrumbs_enabled = site.breadcrumbs %}
-{% if page.breadcrumbs != null %}
-  {% assign breadcrumbs_enabled = page.breadcrumbs %}
-{% endif %}
-{% if page.url != "/" and breadcrumbs_enabled %}
-  {% unless paginator %}
-    {% include breadcrumbs.html %}
-  {% endunless %}
-{% endif %}
-
-<div id="main" role="main">
-  {% include sidebar.html %}
-
-  <article class="page" itemscope itemtype="https://schema.org/CreativeWork"{% if page.locale %} lang="{{ page.locale }}"{% endif %}>
-    {% if page.title %}<meta itemprop="headline" content="{{ page.title | replace: '|', '&#124;' | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-    {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">{% endif %}
-    {% if page.last_modified_at %}<meta itemprop="dateModified" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
-
-    <div class="page__inner-wrap">
-      {% unless page.header.overlay_color or page.header.overlay_image %}
-        <header>
-          {% if page.title -%}
-          <h1 id="page-title" class="page__title" itemprop="headline">
-            <a href="{{ page.url | absolute_url }}" itemprop="url">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
-          </h1>
-          {%- endif %}
-          {% include page__meta.html %}
-        </header>
-      {% endunless %}
-
-      <section class="page__content" itemprop="text">
-        {% if page.toc %}
-          <aside class="sidebar__right {% if page.toc_sticky %}sticky{% endif %}">
-            <nav class="toc">
-              <header><h4 class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }}"></i> {{ page.toc_label | default: site.data.ui-text[site.locale].toc_label | default: "On this page" }}</h4></header>
-              {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
-            </nav>
-          </aside>
-        {% endif %}
-        {{ content }}
-        {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
-      </section>
-
-      <footer class="page__meta">
-        {% if site.data.ui-text[site.locale].meta_label %}
-          <h4 class="page__meta-title">{{ site.data.ui-text[site.locale].meta_label }}</h4>
-        {% endif %}
-        {% include page__taxonomy.html %}
-        {% include page__date.html %}
-      </footer>
-
-      {% if page.share %}{% include social-share.html %}{% endif %}
-
-      {% include post_pagination.html %}
-    </div>
-
-    {% if site.comments.provider and page.comments %}
-      {% if jekyll.environment == 'production' %}
-        {% include comments.html %}
-      {% else %}
-        <p>
-          Comments are configured with provider: <strong>{{ site.comments.provider }}</strong>,
-          but are disabled in non-production environments.
-        </p>
-      {% endif %}
-    {% endif %}
-  </article>
-
-  {% comment %}<!-- only show related on a post page when `related: true` -->{% endcomment %}
-  {% if page.id and page.related and site.related_posts.size > 0 %}
-    {% include page__related.html posts=site.related_posts %}
-  {% comment %}<!-- otherwise show recent posts if no related when `related: true` -->{% endcomment %}
-  {% elsif page.id and page.related %}
-    {% include page__related.html posts=site.posts %}
-  {% endif %}
-</div>
