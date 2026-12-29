@@ -1,0 +1,26 @@
+# Optional display titles. New entries automatically use their original title.
+/htb-machine/HTB-DevHub-walkthrough/: DevHub — MCPJam Inspector and OPSMCP
+/htb-sherlocks/HTB-Reaper-Walkthrough/: Reaper — Investigating an NTLM relay
+/htb-sherlocks/HTB-Noxious-Walkthrough/: Noxious — Tracing LLMNR traffic in a packet capture
+/htb-sherlocks/HTB-CampFire-2-Walkthrough/: Campfire-2 — Investigating AS-REP roasting
+/htb-sherlocks/HTB-CampFire-1-Walkthrough/: Campfire-1 — Windows event logs and Prefetch
+/htb-machine/HTB-Support-walkthrough/: Support — .NET and Active Directory
+/htb-machine/htb-Abducted-walkthrough/: Abducted — A Samba lab
+/htb-machine/htb-reactor-walkthrough/: Reactor — Next.js and Node.js
+/htb-machine/htb-cctv-walkthrough/: CCTV — ZoneMinder and motionEye
+/htb-machine/htb-cap-walkthrough/: Cap — Access control and Linux capabilities
+/htb-sherlocks/HTB-PhishNet-walkthrough/: PhishNet — A phishing investigation
+/htb-sherlocks/HTB-brutus-walkthrough/: Brutus — Investigating suspicious logins
+/funbox-series/vulnhub-Fun-Box-3-walkthrough/: Funbox 3 — VulnHub walkthrough
+/funbox-series/vulnhub-fun-box-2-walkthrough/: Funbox 2 — VulnHub walkthrough
+/funbox-series/vulnhub-fun-box-1-walkthrough/: Funbox 1 — VulnHub walkthrough
+/five86-series/vulnhub-five86-2-walkthrough/: Five86 2 — VulnHub walkthrough
+/tj-null-oscp/vulnhub-mr-robot-1-walkthrough/: Mr. Robot 1 — VulnHub walkthrough
+/five86-series/vulnhub-five86-1-walkthrough/: Five86 1 — VulnHub walkthrough
+/harry-potter-series/vulnhub-aragog-walkthrough/: Aragog — VulnHub walkthrough
+/dc-series/vulnhub-dc-6-walkthroug/: DC-6 — VulnHub walkthrough
+/dc-series/vulnhub-dc-5-walkthrough/: DC-5 — VulnHub walkthrough
+/dc-series/Vulnhub-dc-3-walkthrough/: DC-3 — VulnHub walkthrough
+/dc-series/vulnhub-dc-4-walkthrough/: DC-4 — VulnHub walkthrough
+/dc-series/vulnhub-DC-2-walkthrough/: DC-2 — VulnHub walkthrough
+/dc-series/vulnhub-dc-1-walkthrough/: DC-1 — VulnHub walkthrough
