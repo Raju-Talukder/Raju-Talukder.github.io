@@ -1,148 +1,189 @@
 ---
 layout: splash
-title: "Raju Talukder"
-excerpt: "<div style='text-align:center;'>Cybersecurity Engineer | Penetration Tester | Security Consultant</div>"
-permalink: /
-classes: wide
+title: "Cybersecurity Engineer"
+classes: [rt-portfolio]
+excerpt: "Cybersecurity engineer specializing in web and API security, incident response, and threat detection. Explore my work, experience, and research."
 author_profile: false
-
-image: /assets/images/og-card.png
-share_image: /assets/images/og-card.png
-
-header:
-  overlay_image: /assets/images/cyber-security-hero.jpg
-  overlay_filter: 0.5
-  overlay_align: center
-  actions:
-    - label: "About Me"
-      url: "/about/"
-    - label: "Read My Blog"
-      url: "/blogs/"
-specialties:
-  - title: "Penetration Testing"
-    icon: "fas fa-shield-alt"
-    description: "Identifying vulnerabilities before attackers do"
-  - title: "Security Compliance"
-    icon: "fas fa-clipboard-check"
-    description: "GDPR, HIPAA, PCI-DSS implementation"
-  - title: "Incident Response"
-    icon: "fas fa-bug"
-    description: "Rapid containment and remediation"
-  - title: "Security Operations"
-    icon: "fas fa-chalkboard-teacher"
-    description: "Building human firewalls"
+toc: false
+share: false
+comments: false
+related: false
 ---
 
-<style>
-/* Basic center-aligned layout */
-.page-wrapper {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-  text-align: center;
-}
-
-.hero-content h1 {
-  font-size: 2.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.hero-content .tagline {
-  font-size: 1.25rem;
-  font-weight: 300;
-  margin-bottom: 1rem;
-}
-
-.page__hero--overlay {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  flex-direction: column;
-  padding: 4rem 1rem; /* Keep some spacing */
-  min-height: 400px;  /* Optional: control vertical space */
-}
-
-.page__hero--overlay .page__title,
-.page__hero--overlay .page__lead {
-  color: #fff;
-  margin-bottom: 1rem;
-}
-
-.page__hero--overlay .btn {
-  margin: 0.5rem;
-}
-
-
-.specialties-grid {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: nowrap; /* Prevents wrapping */
-  gap: 1rem;
-  margin-top: 2rem;
-  overflow-x: auto;  /* Optional: scroll if screen is too narrow */
-}
-
-.specialty-card {
-  padding: 1rem;
-}
-
-.specialty-card i {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
-  color: #007acc;
-}
-
-.posts-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
-}
-
-.text-center {
-  text-align: center;
-  margin-top: 1rem;
-}
-</style>
-
-<div class="page-wrapper">
-  <!-- Hero Section -->
-  <section class="hero-content">
-    <h1>Protecting Digital Assets Through <span class="highlight">Strategic Security</span></h1>
-    <p class="tagline">I help organizations identify and mitigate security risks before they become breaches.</p>
-  </section>
-
-  <!-- Specialties Section -->
-  <section>
-    <h2>Security Specialties</h2>
-    <div class="specialties-grid">
-      {% for item in page.specialties %}
-      <div class="specialty-card">
-        <i class="{{ item.icon }}"></i>
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.description }}</p>
+<link rel="stylesheet" href="{{ '/assets/css/rt-portfolio.css' | relative_url }}">
+<div class="rt-page" id="rt-home">
+  <div class="rt-hero rt-feature rt-home-hero">
+    <svg aria-hidden="true" focusable="false" class="rt-waves" viewBox="0 0 800 420" preserveAspectRatio="none">
+ <defs><linearGradient id="rt-home-tides"><stop stop-color="#47e8cf" stop-opacity="0"/><stop offset=".56" stop-color="#48edd7" stop-opacity=".48"/><stop offset="1" stop-color="#7fa8ff" stop-opacity=".3"/></linearGradient></defs>
+ <g stroke="url(#rt-home-tides)" stroke-width=".95" fill="none"><path d="M0 284 C164 196 239 417 390 215 S606 48 805 95"/><path d="M0 287 C164 202 239 411 390 212 S606 54 805 102.8"/><path d="M0 290 C164 208 239 405 390 209 S606 60 805 110.6"/><path d="M0 293 C164 214 239 399 390 206 S606 66 805 118.4"/><path d="M0 296 C164 220 239 393 390 203 S606 72 805 126.2"/><path d="M0 299 C164 226 239 387 390 200 S606 78 805 134"/><path d="M0 302 C164 232 239 381 390 197 S606 84 805 141.8"/><path d="M0 305 C164 238 239 375 390 194 S606 90 805 149.6"/><path d="M0 308 C164 244 239 369 390 191 S606 96 805 157.4"/><path d="M0 311 C164 250 239 363 390 188 S606 102 805 165.2"/><path d="M0 314 C164 256 239 357 390 185 S606 108 805 173"/><path d="M0 317 C164 262 239 351 390 182 S606 114 805 180.8"/><path d="M0 320 C164 268 239 345 390 179 S606 120 805 188.6"/><path d="M0 323 C164 274 239 339 390 176 S606 126 805 196.4"/><path d="M0 326 C164 280 239 333 390 173 S606 132 805 204.2"/><path d="M0 329 C164 286 239 327 390 170 S606 138 805 212"/><path d="M0 332 C164 292 239 321 390 167 S606 144 805 219.8"/><path d="M0 335 C164 298 239 315 390 164 S606 150 805 227.6"/><path d="M0 338 C164 304 239 309 390 161 S606 156 805 235.4"/><path d="M0 341 C164 310 239 303 390 158 S606 162 805 243.2"/><path d="M0 344 C164 316 239 297 390 155 S606 168 805 251"/><path d="M0 347 C164 322 239 291 390 152 S606 174 805 258.8"/><path d="M0 350 C164 328 239 285 390 149 S606 180 805 266.6"/><path d="M0 353 C164 334 239 279 390 146 S606 186 805 274.4"/><path d="M0 356 C164 340 239 273 390 143 S606 192 805 282.2"/><path d="M0 359 C164 346 239 267 390 140 S606 198 805 290"/></g></svg>
+    <div class="rt-feature-copy">
+      <div class="rt-intro">
+        <p class="rt-eyebrow">Cybersecurity Engineer</p>
+        <h1>Raju Talukder<span aria-hidden="true">.</span></h1>
       </div>
-      {% endfor %}
+      <div class="rt-copy">
+        <p class="rt-promise">I help teams protect customer data by finding and fixing security flaws in web applications and APIs.</p>
+        <p class="rt-bio-line">I started in security research and moved into red teaming. Today, as a purple team engineer, I investigate incidents and turn the evidence into practical fixes for developers and better alerts for defenders.</p>
+        <div class="rt-links">
+          <a class="rt-button" href="#selected-work">View work <svg class="rt-i" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5.5 13.5 12 20l6.5-6.5"/></svg></a>
+          <a class="rt-ghost" href="{{ '/assets/images/author/Raju_Talukder_CV.pdf' | relative_url }}"><svg class="rt-i" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2Zm0 0v5.5H20M8 12h8m-8 4h6"/></svg> View CV<span class="rt-sr"> (PDF)</span></a>
+          <a class="rt-cv-link" href="#work-with-me">Get in touch <svg class="rt-i" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="rt-identity">
+      <svg class="rt-orbits" aria-hidden="true" viewBox="0 0 400 400" fill="none" focusable="false">
+ <circle cx="200" cy="200" r="185" stroke="#80dbdb" stroke-opacity=".35" stroke-dasharray="1 7" stroke-linecap="round" stroke-width="2"/>
+ <circle cx="200" cy="200" r="167" stroke="#94e9dd" stroke-opacity=".36"/>
+ <g transform="rotate(-32 200 200)">
+  <circle cx="200" cy="200" r="167" stroke="#74efd8" stroke-width="2.5" stroke-dasharray="158 485 140 267"/>
+  <circle cx="367" cy="200" r="9" fill="#7debd4" opacity=".17"/><circle cx="367" cy="200" r="4" fill="#a7ffec"/>
+ </g>
+ <circle cx="53" cy="279" r="6" fill="#68e8d4"/><circle cx="53" cy="279" r="13" fill="#68e8d4" opacity=".13"/>
+ <path d="M43 89h14m-7-7v14m274-49h12m-6-6v12m-232 309h9m-4-4v8" stroke="#b5ffef" opacity=".8" stroke-width="1.6"/>
+</svg>
+      <div class="rt-headshot"><img src="{{ '/assets/images/author/avatar.jpeg' | relative_url }}" alt="Raju Talukder" width="460" height="460" fetchpriority="high"></div>
+      <div class="rt-shield"><svg xmlns="http://www.w3.org/2000/svg" class="rt-drawing" viewBox="0 0 410 320" aria-hidden="true" focusable="false" fill="none">
+<defs>
+ <linearGradient id="rt-home-edge" x1="0" y1=".1" x2=".85" y2="1"><stop stop-color="#d9ffff"/><stop offset=".3" stop-color="#68f2d6"/><stop offset=".68" stop-color="#218492"/><stop offset="1" stop-color="#82d5ff"/></linearGradient>
+ <linearGradient id="rt-home-glass" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#388283"/><stop offset=".33" stop-color="#1b5864"/><stop offset=".86" stop-color="#132e49"/><stop offset="1" stop-color="#1f4060"/></linearGradient>
+ <linearGradient id="rt-home-shadow" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#306c7d"/><stop offset=".46" stop-color="#153048"/><stop offset=".77" stop-color="#365582"/><stop offset="1" stop-color="#446589"/></linearGradient>
+ <radialGradient id="rt-home-light"><stop stop-color="#3eead4" stop-opacity=".32"/><stop offset="1" stop-color="#24c2cf" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="210" cy="160" rx="184" ry="154" fill="url(#rt-home-light)"/>
+<g transform="rotate(-19 205 158)">
+ <ellipse cx="205" cy="158" rx="186" ry="104" stroke="#79cddd" stroke-opacity=".33"/>
+ <ellipse cx="205" cy="158" rx="195" ry="114" stroke="#b0effb" stroke-opacity=".5" stroke-dasharray="1 9"/>
+ <ellipse cx="205" cy="158" rx="154" ry="140" stroke="#79cddd" stroke-opacity=".22" stroke-dasharray="3 6"/><circle cx="384.66" cy="184.92" r="8" fill="#82f6e1" opacity=".12"/><circle cx="384.66" cy="184.92" r="3.2" fill="#94ffe7"/><circle cx="82.97" cy="236.49" r="8" fill="#82f6e1" opacity=".12"/><circle cx="82.97" cy="236.49" r="3.2" fill="#94ffe7"/><circle cx="43.92" cy="106.00" r="8" fill="#82f6e1" opacity=".12"/><circle cx="43.92" cy="106.00" r="3.2" fill="#94ffe7"/><circle cx="327.03" cy="79.51" r="8" fill="#82f6e1" opacity=".12"/><circle cx="327.03" cy="79.51" r="3.2" fill="#94ffe7"/></g><path d="M315 242h10m-5 -5v10" stroke="#b2f9fc" stroke-opacity=".74" stroke-width="1.5"/><path d="M81 79h8m-4 -4v8" stroke="#b2f9fc" stroke-opacity=".74" stroke-width="1.5"/><path d="M348 88h8m-4 -4v8" stroke="#b2f9fc" stroke-opacity=".74" stroke-width="1.5"/><path d="M65 238h12m-6 -6v12" stroke="#b2f9fc" stroke-opacity=".74" stroke-width="1.5"/><path d="M122 270h6m-3 -3v6" stroke="#b2f9fc" stroke-opacity=".74" stroke-width="1.5"/><path d="M245 18h6m-3 -3v6" stroke="#b2f9fc" stroke-opacity=".74" stroke-width="1.5"/><path d="M200 35 C229 54 265 65 302 72 L302 139 C302 207 263 246 200 279 C137 246 98 207 98 139 L98 72 C135 65 171 54 200 35Z" fill="#0f293d" stroke="#5e94c5" stroke-width="1.5" transform="translate(16 6)" opacity=".8"/>
+ <path d="M200 35 C229 54 265 65 302 72 L302 139 C302 207 263 246 200 279 C137 246 98 207 98 139 L98 72 C135 65 171 54 200 35Z" fill="url(#rt-home-shadow)" stroke="#87c2e9" stroke-width="1.5" transform="translate(8 3)"/>
+ <path d="M200 35 C229 54 265 65 302 72 L302 139 C302 207 263 246 200 279 C137 246 98 207 98 139 L98 72 C135 65 171 54 200 35Z" fill="url(#rt-home-glass)" stroke="url(#rt-home-edge)" stroke-width="3"/>
+ <path d="M200 35 C229 54 265 65 302 72 L302 139 C302 207 263 246 200 279 C137 246 98 207 98 139 L98 72 C135 65 171 54 200 35Z" transform="translate(20 16) scale(.9)" fill="#12283e" stroke="url(#rt-home-edge)" stroke-width="1.5"/>
+ <path d="M200 49Q250 75 292 81L292 139Q292 221 200 265Z" fill="#287879" opacity=".21"/>
+ <path d="M200 49Q150 75 108 81V139Q108 221 200 265Z" fill="#83e5d8" opacity=".055"/>
+ <path d="M116 91 Q163 79 200 60 L284 151 Q284 108 284 91 Q238 81 200 60" fill="#8de4d9" opacity=".08"/><g fill="none" stroke="#86f1db" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M146 132a56 56 0 0 1 91-22m8 10q12 16 9 42"/>
+ <path d="M142 169q4-6 3-24m10-4a46.5 46.5 0 0 1 90 9m-1 13q-1 28-10 43"/>
+ <path d="M150 182q5-12 5-28m9-11q6-27 35-28q36 1 36 40q0 39-17 61"/>
+ <path d="M159 192q6-15 6-38m9-9q4-20 25-20q26 1 26 30m-1 12q-1 29-22 56"/>
+ <path d="M168 200q8-15 7-43m10-9a15 15 0 0 1 30 0q1 18-5 37m-4 12q-6 13-14 21"/>
+ <path d="M176 207q9-17 9-47M195 151c0-12 10-12 10-1q0 29-12 51M185 213l2-3M190 185q4-10 5-23"/>
+ </g></svg></div>
+    </div>
+  </div>
+  <div class="rt-strip">
+    <ul class="rt-qualifications" aria-label="Selected certifications"><li><svg xmlns="http://www.w3.org/2000/svg" class="rt-medal" width="88" height="88" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="rt-home-metal-oscp" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#69f2d6"/><stop offset=".64" stop-color="#119a9d"/><stop offset="1" stop-color="#69f2d6"/></linearGradient>
+            <linearGradient id="rt-home-enamel-oscp" x2=".3" y2="1"><stop stop-color="#119a9d"/><stop offset=".6" stop-color="#153c42"/><stop offset="1" stop-color="#131d2c"/></linearGradient>
+          </defs>
+          <path d="m48 2 39.8 23v46L48 94 8.2 71V25Z" fill="#153c42" stroke="#69f2d6" stroke-opacity=".3"/>
+          <path d="M48 6 84.4 27v42L48 90 11.6 69V27Z" fill="url(#rt-home-metal-oscp)"/>
+          <path d="M48 6v8L19 31 11.6 27Zm36.4 21L77 31v34l7.4 4ZM48 90v-8L19 65l-7.4 4Z" fill="#fff" opacity=".31"/>
+          <path d="M48 14 77 31v34L48 82 19 65V31Z" fill="url(#rt-home-enamel-oscp)" stroke="#0e1927" stroke-width="2"/>
+          <path d="M48 18 73.5 33v30L48 78 22.5 63V33Z" fill="none" stroke="#69f2d6" stroke-opacity=".47"/>
+          <g stroke="#69f2d6" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.65" fill="none"><rect x="29.5" y="34.5" width="37" height="27" rx="4"/><path d="m37 43 6 5-6 5m11 0h9"/></g>
+        </svg><span>OSCP+</span></li><li><svg xmlns="http://www.w3.org/2000/svg" class="rt-medal" width="88" height="88" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="rt-home-metal-ceh" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#ff9ca2"/><stop offset=".64" stop-color="#df5266"/><stop offset="1" stop-color="#ff9ca2"/></linearGradient>
+            <linearGradient id="rt-home-enamel-ceh" x2=".3" y2="1"><stop stop-color="#df5266"/><stop offset=".6" stop-color="#462638"/><stop offset="1" stop-color="#131d2c"/></linearGradient>
+          </defs>
+          <path d="m48 2 39.8 23v46L48 94 8.2 71V25Z" fill="#462638" stroke="#ff9ca2" stroke-opacity=".3"/>
+          <path d="M48 6 84.4 27v42L48 90 11.6 69V27Z" fill="url(#rt-home-metal-ceh)"/>
+          <path d="M48 6v8L19 31 11.6 27Zm36.4 21L77 31v34l7.4 4ZM48 90v-8L19 65l-7.4 4Z" fill="#fff" opacity=".31"/>
+          <path d="M48 14 77 31v34L48 82 19 65V31Z" fill="url(#rt-home-enamel-ceh)" stroke="#0e1927" stroke-width="2"/>
+          <path d="M48 18 73.5 33v30L48 78 22.5 63V33Z" fill="none" stroke="#ff9ca2" stroke-opacity=".47"/>
+          <g stroke="#ff9ca2" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.65" fill="none"><path d="M48 30 64 36v10q0 12-16 20-16-8-16-20V36Z"/><rect x="41" y="45" width="14" height="10" rx="2"/><path d="M44 45v-3a4 4 0 0 1 8 0v3"/></g>
+        </svg><span>CEH</span></li><li><svg xmlns="http://www.w3.org/2000/svg" class="rt-medal" width="88" height="88" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="rt-home-metal-iso" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#ffcf82"/><stop offset=".64" stop-color="#c7903d"/><stop offset="1" stop-color="#ffcf82"/></linearGradient>
+            <linearGradient id="rt-home-enamel-iso" x2=".3" y2="1"><stop stop-color="#c7903d"/><stop offset=".6" stop-color="#423424"/><stop offset="1" stop-color="#131d2c"/></linearGradient>
+          </defs>
+          <path d="m48 2 39.8 23v46L48 94 8.2 71V25Z" fill="#423424" stroke="#ffcf82" stroke-opacity=".3"/>
+          <path d="M48 6 84.4 27v42L48 90 11.6 69V27Z" fill="url(#rt-home-metal-iso)"/>
+          <path d="M48 6v8L19 31 11.6 27Zm36.4 21L77 31v34l7.4 4ZM48 90v-8L19 65l-7.4 4Z" fill="#fff" opacity=".31"/>
+          <path d="M48 14 77 31v34L48 82 19 65V31Z" fill="url(#rt-home-enamel-iso)" stroke="#0e1927" stroke-width="2"/>
+          <path d="M48 18 73.5 33v30L48 78 22.5 63V33Z" fill="none" stroke="#ffcf82" stroke-opacity=".47"/>
+          <g stroke="#ffcf82" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.65" fill="none"><rect x="34" y="33" width="28" height="32" rx="4"/><rect x="42" y="30" width="12" height="6" rx="2" fill="#423424"/><path d="m41 49 5 5 9-10"/></g>
+        </svg><span>ISO 27001 Lead Auditor</span></li></ul>
+    <a href="{{ '/about/' | relative_url }}">About me <svg class="rt-i" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+  </div>
+  <section id="selected-work" tabindex="-1" class="rt-section rt-work-head" aria-labelledby="rt-home-evidence">
+    <div class="rt-section-head"><h2 id="rt-home-evidence"><svg class="rt-i" aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2.5-10-1.5v14c3.5-1 7.5-.5 10 1.5 2.5-2 6.5-2.5 10-1.5v-14C18 3.5 15 4 12 6Zm0 0v14"/></svg>Selected work</h2></div>
+    <div class="rt-examples">
+      <a class="rt-example rt-example-primary" href="{{ '/htb-sherlocks/HTB-Reaper-Walkthrough/' | relative_url }}">
+        <div>
+          <span class="rt-lab"><svg class="rt-i" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="2" width="7" height="6" rx="1.5"/><rect x="2" y="16" width="7" height="6" rx="1.5"/><rect x="15" y="16" width="7" height="6" rx="1.5"/><path d="M12 8v4m-6.5 4v-4h13v4"/></svg> Hack The Box lab · Reaper</span>
+          <h3>Which computer really initiated the logon?</h3>
+          <p>The workstation name and source IP pointed to different machines. I compared Windows events with network traffic to reconstruct the sequence of an NTLM relay.</p>
+        </div>
+        <svg class="rt-trace" aria-hidden="true" focusable="false" viewBox="0 0 440 75" fill="none">
+  <g stroke="#4a7e88" stroke-width="1.1" opacity=".36">
+    <path d="M1 15h438M1 37h438M1 59h438" stroke-dasharray="2 5"/>
+    <path d="M45 1v73M116 1v73M187 1v73M258 1v73M329 1v73M400 1v73"/>
+  </g>
+  <path d="M3 50h33l9-10 10 17 12-7h45l8 8 15-29 16 24 14-9h20l9 6h44l9-7 11-19 14 29 9-11h40l9 8h29l9-10 11 10h58" stroke="#81a7ff" stroke-opacity=".77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M3 31h56l9-13 12 25 9-12h36l10-2 9 8 18-5h41l7-15 10 25 10-10h20l7-8 8 8h33l11-20 11 27 14-8h39l9-9 10 9h45" stroke="#68e8d4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#68e8d4"><circle cx="258" cy="24" r="13" opacity=".14"/><circle cx="258" cy="24" r="4.7" stroke="#11343e" stroke-width="2"/></g>
+</svg>
+        <span class="rt-link-label">Read the investigation <svg class="rt-i" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="rt-example rt-example-side rt-example-logs" href="{{ '/htb-sherlocks/HTB-CampFire-1-Walkthrough/' | relative_url }}">
+        <svg class="rt-i" aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg>
+        <span class="rt-lab"><svg class="rt-i" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="15" rx="2.5"/><path d="m6 8 3 2.5L6 13m6 0h4m-4 5v3m-4 0h8"/></svg> Hack The Box lab · Campfire-1</span>
+        <h3>Tracing a suspicious service ticket</h3>
+        <p>I used PowerShell logs and Windows Prefetch to identify what ran on the workstation.</p>
+      </a>
+      <a class="rt-example rt-example-side rt-example-paper" href="https://ijeecs.iaescore.com/index.php/IJEECS/article/view/30029">
+        <svg class="rt-i" aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg>
+        <span class="rt-lab"><svg class="rt-i" aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v5q7 6 14 0v-5M22 9v7"/></svg> Published research · IJEECS</span>
+        <h3>Recognizing car models with AlexNet</h3>
+        <p>I co-authored a study comparing two versions of AlexNet using 5,000 vehicle images.</p>
+      </a>
     </div>
   </section>
-
-  <!-- Blog Posts Section -->
-  <section>
-    <h2>Latest Security Insights</h2>
-    <div class="posts-grid">
-    {% assign categories = site.categories %}
-    {% for category in categories limit:6 %}
-    {% assign posts_in_category = category[1] | sort: 'date' | reverse %}
-    {% assign latest_post = posts_in_category[0] %}
-
-    <div class="post-card">
-      <h3><a href="{{ latest_post.url | relative_url }}">{{ latest_post.title }}</a></h3>
-      <p>{{ latest_post.excerpt | strip_html | truncate: 150 }}</p>
-      <p><strong>Category:</strong> {{ latest_post.categories[0] }}</p>
-      <a href="{{ latest_post.url | relative_url }}" class="btn btn--small">Read More</a>
-    </div>
-      {% endfor %}
+  <section class="rt-section" aria-labelledby="rt-home-focus">
+    <div class="rt-section-head"><h2 id="rt-home-focus"><svg class="rt-i" aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>How I can help</h2></div>
+    <ul class="rt-interests">
+      <li class="rt-specialty" style="--shine:#70ebd5; --tint:#10313a">
+        <svg class="rt-engrave" viewBox="0 0 160 120" fill="none" aria-hidden="true" focusable="false"><path d="M4 -5 Q12 63.88 165 97.8"/><path d="M12 -5 Q20 61.64 165 93.4"/><path d="M20 -5 Q28 59.4 165 89"/><path d="M28 -5 Q36 57.16 165 84.6"/><path d="M36 -5 Q44 54.92 165 80.2"/><path d="M44 -5 Q52 52.68 165 75.8"/><path d="M52 -5 Q60 50.44 165 71.4"/><path d="M60 -5 Q68 48.2 165 67"/><path d="M68 -5 Q76 45.96 165 62.6"/><path d="M76 -5 Q84 43.72 165 58.2"/><path d="M84 -5 Q92 41.48 165 53.8"/><path d="M92 -5 Q100 39.24 165 49.4"/><path d="M100 -5 Q108 37 165 45"/><path d="M108 -5 Q116 34.76 165 40.6"/><path d="M116 -5 Q124 32.52 165 36.2"/><path d="M124 -5 Q132 30.28 165 31.8"/><path d="M132 -5 Q140 28.04 165 27.4"/><path d="M140 -5 Q148 25.8 165 23"/><path d="M148 -5 Q156 23.56 165 18.6"/></svg>
+        <span class="rt-seal"><svg class="rt-i" aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18"/></svg></span>
+        <h3>Application security</h3><p>I review code and test whether access controls keep customer records private.</p>
+      </li><li class="rt-specialty" style="--shine:#ff9ca2; --tint:#381e30">
+        <svg class="rt-engrave" viewBox="0 0 160 120" fill="none" aria-hidden="true" focusable="false"><path d="M4 -5 Q12 63.88 165 97.8"/><path d="M12 -5 Q20 61.64 165 93.4"/><path d="M20 -5 Q28 59.4 165 89"/><path d="M28 -5 Q36 57.16 165 84.6"/><path d="M36 -5 Q44 54.92 165 80.2"/><path d="M44 -5 Q52 52.68 165 75.8"/><path d="M52 -5 Q60 50.44 165 71.4"/><path d="M60 -5 Q68 48.2 165 67"/><path d="M68 -5 Q76 45.96 165 62.6"/><path d="M76 -5 Q84 43.72 165 58.2"/><path d="M84 -5 Q92 41.48 165 53.8"/><path d="M92 -5 Q100 39.24 165 49.4"/><path d="M100 -5 Q108 37 165 45"/><path d="M108 -5 Q116 34.76 165 40.6"/><path d="M116 -5 Q124 32.52 165 36.2"/><path d="M124 -5 Q132 30.28 165 31.8"/><path d="M132 -5 Q140 28.04 165 27.4"/><path d="M140 -5 Q148 25.8 165 23"/><path d="M148 -5 Q156 23.56 165 18.6"/></svg>
+        <span class="rt-seal"><svg class="rt-i" aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.5"/><path d="m16 16 5 5M6 11h2l1.5-3 1.7 5L13 10h1.5"/></svg></span>
+        <h3>Incident response</h3><p>I connect endpoint logs with network traffic to explain what happened and which systems were affected.</p>
+      </li><li class="rt-specialty" style="--shine:#ffcf82; --tint:#382b24">
+        <svg class="rt-engrave" viewBox="0 0 160 120" fill="none" aria-hidden="true" focusable="false"><path d="M4 -5 Q12 63.88 165 97.8"/><path d="M12 -5 Q20 61.64 165 93.4"/><path d="M20 -5 Q28 59.4 165 89"/><path d="M28 -5 Q36 57.16 165 84.6"/><path d="M36 -5 Q44 54.92 165 80.2"/><path d="M44 -5 Q52 52.68 165 75.8"/><path d="M52 -5 Q60 50.44 165 71.4"/><path d="M60 -5 Q68 48.2 165 67"/><path d="M68 -5 Q76 45.96 165 62.6"/><path d="M76 -5 Q84 43.72 165 58.2"/><path d="M84 -5 Q92 41.48 165 53.8"/><path d="M92 -5 Q100 39.24 165 49.4"/><path d="M100 -5 Q108 37 165 45"/><path d="M108 -5 Q116 34.76 165 40.6"/><path d="M116 -5 Q124 32.52 165 36.2"/><path d="M124 -5 Q132 30.28 165 31.8"/><path d="M132 -5 Q140 28.04 165 27.4"/><path d="M140 -5 Q148 25.8 165 23"/><path d="M148 -5 Q156 23.56 165 18.6"/></svg>
+        <span class="rt-seal"><svg class="rt-i" aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12h5l3-9 5 18 3-9h5"/></svg></span>
+        <h3>Security operations</h3><p>I look for threats in enterprise logs and help teams distinguish suspicious activity from routine work.</p>
+      </li>
+    </ul>
+  </section>
+  <section class="rt-section rt-latest" aria-labelledby="rt-home-latest">
+    <div class="rt-section-head"><h2 id="rt-home-latest"><svg class="rt-i" aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1" stroke-width="2.5"/></svg>Latest posts</h2><a class="rt-all" href="{{ '/blogs/' | relative_url }}">All posts <svg class="rt-i" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+    <ul class="rt-stories">
+    {% for post in site.posts limit:4 %}
+      {% include rt-post.html entry=post %}
+    {% else %}
+      <li>New posts will appear here.</li>
+    {% endfor %}
+    </ul>
+  </section>
+  <section class="rt-opportunities" id="work-with-me" tabindex="-1" aria-labelledby="rt-home-contact-title">
+    <h2 id="rt-home-contact-title">Work with me</h2>
+    <div class="rt-inquiries">
+      <div class="rt-inquiry">
+        <h3>Planning a security review?</h3>
+        <p>Tell me what you’re building, what data it handles, and when you plan to launch. We can scope a review around the risks that matter most to your users.</p>
+        <div class="rt-links"><a class="rt-button" href="mailto:rajutalukder70@gmail.com?subject=Security%20project%20inquiry"><svg class="rt-i" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg> Discuss a project</a></div>
+      </div>
+      <div class="rt-inquiry">
+        <h3>Hiring a security engineer?</h3>
+        <p>I bring over four years of experience in application security and incident response. I’d like to hear about your team and the problems you need someone to solve.</p>
+        <div class="rt-links"><a href="mailto:rajutalukder70@gmail.com?subject=Security%20engineering%20role">Email me <svg class="rt-i" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg></a>
+          <a href="{{ '/assets/images/author/Raju_Talukder_CV.pdf' | relative_url }}">View CV <svg class="rt-i" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2Zm0 0v5.5H20M8 12h8m-8 4h6"/></svg></a><a href="https://www.linkedin.com/in/rajutalukder/">LinkedIn <svg class="rt-i" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg></a>
+        </div>
+      </div>
     </div>
   </section>
 </div>
