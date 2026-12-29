@@ -1,58 +1,41 @@
-<!-- 
-
-<div class="page__footer-follow">
-  <ul class="social-icons">
-    {% if site.data.ui-text[site.locale].follow_label %}
-      <li><strong>{{ site.data.ui-text[site.locale].follow_label }}</strong></li>
-    {% endif %}
-
-    {% if site.footer.links %}
-      {% for link in site.footer.links %}
-        {% if link.label and link.url %}
-          <li><a href="{{ link.url }}" rel="nofollow noopener noreferrer"><i class="{{ link.icon | default: 'fas fa-link' }}" aria-hidden="true"></i> {{ link.label }}</a></li>
-        {% endif %}
-      {% endfor %}
-    {% endif %}
-
-    {% unless site.atom_feed.hide %}
-      <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
-    {% endunless %}
+<!-- Rendered inside the existing Minimal Mistakes footer on every standard layout. -->
+<style>
+/* Global footer, isolated from article and landing-page typography. */
+#footer.page__footer { clear:both; margin-top:46px; padding:0; background:#1c1d21; border:0; color:#f2f3f5 }
+#footer.page__footer > footer { display:block; width:100%; max-width:none; box-sizing:border-box; margin:0; padding:0 }
+#footer .rt-follow { padding:44px 20px 34px; margin:0 auto; text-align:center; color:#eff0f3; max-width:1180px; font:400 14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif }
+#footer .rt-follow__links { display:flex; gap:4px 22px; flex-wrap:wrap; justify-content:center; align-items:center; padding:0; margin:0; list-style:none; letter-spacing:.02em; font-size:14px; line-height:1.4; text-transform:uppercase; font-weight:700 }
+#footer .rt-follow__links li { float:none; display:block; list-style:none; padding:0; margin:0; white-space:nowrap }
+#footer .rt-follow a,#footer .rt-follow a:visited { margin:0; padding:0; color:inherit; font:inherit; text-decoration:none; transition:color .16s ease }
+#footer .rt-follow__links a { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:38px }
+#footer .rt-follow a::before,#footer .rt-follow a::after { content:none }
+#footer .rt-follow a:hover { color:#75edda; text-decoration:underline; text-underline-offset:4px }
+#footer .rt-follow a:focus-visible { color:#75edda; outline:2px solid currentColor; outline-offset:4px; border-radius:3px }
+#footer .rt-follow svg { display:inline-block; flex:none; margin:0; width:16px; height:16px; fill:currentColor; vertical-align:middle }
+#footer .rt-follow .rt-rights { margin:8px 0 0; padding:0; font:inherit; text-align:center; color:#e1e4ea; text-transform:none }
+@media(max-width:830px) {
+  #footer .rt-follow { padding:28px 14px 24px }
+  #footer .rt-follow__links { gap:0 20px; font-size:13px }
+  #footer .rt-follow__links .rt-follow__label { width:100%; text-align:center; padding-bottom:6px }
+  #footer .rt-follow__links a { min-height:42px }
+}
+@media(max-width:580px) {
+  #footer.page__footer { margin-top:30px }
+  #footer .rt-follow__links { display:grid; grid-template-columns:repeat(2,minmax(0,max-content)); column-gap:clamp(15px,7vw,42px); justify-content:center; text-align:left }
+  #footer .rt-follow__links .rt-follow__label { grid-column:1/-1 }
+  #footer .rt-follow__links a { min-height:44px }
+  #footer .rt-follow .rt-rights { margin-top:12px; font-size:13px }
+}
+</style>
+<div class="rt-follow">
+  <ul class="rt-follow__links" aria-label="Contact and social profiles">
+    <li class="rt-follow__label">Follow:</li>
+    <li><a href="mailto:rajutalukder70@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.7 4h16.6A2.7 2.7 0 0 1 23 6.7v10.6a2.7 2.7 0 0 1-2.7 2.7H3.7A2.7 2.7 0 0 1 1 17.3V6.7A2.7 2.7 0 0 1 3.7 4Zm-.4 2.8V9l8.7 5.9L20.7 9V6.8L12 12.6Z" fill-rule="evenodd"/></svg>Email</a></li>
+    <li><a href="https://www.linkedin.com/in/rajutalukder/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M3.4 1h17.2Q23 1 23 3.4v17.2q0 2.4-2.4 2.4H3.4Q1 23 1 20.6V3.4Q1 1 3.4 1Zm2.9 3a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 1 0 0-3.7ZM4.7 9.3V20h3.2V9.3Zm5.3 0V20h3.2v-5.5q0-2.6 2.1-2.6 1.8 0 1.8 2.5V20h3.2v-6.3q0-4.7-3.8-4.7-2.3 0-3.4 1.9V9.3Z"/></svg>LinkedIn</a></li>
+    <li><a href="https://github.com/Raju-Talukder"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .9A11.1 11.1 0 0 0 8.5 22.5c.55.1.75-.24.75-.53v-2.1c-3.08.67-3.73-1.3-3.73-1.3-.5-1.28-1.23-1.62-1.23-1.62-1-.7.08-.68.08-.68 1.13.08 1.72 1.15 1.72 1.15 1 1.69 2.61 1.21 3.23.93.1-.73.4-1.21.71-1.49-2.46-.28-5.05-1.24-5.05-5.49 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.42.1-2.95 0 0 .94-.3 3.06 1.14A10.7 10.7 0 0 1 12 6.21c.94 0 1.88.13 2.76.37 2.12-1.45 3.06-1.14 3.06-1.14.6 1.52.22 2.66.1 2.95.72.78 1.15 1.77 1.15 2.98 0 4.26-2.6 5.21-5.06 5.49.39.34.75 1.03.75 2.08v3.03c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/></svg>GitHub</a></li>
+    <li><a href="https://www.facebook.com/rajutalukder70/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 1.5h16A2.5 2.5 0 0 1 22.5 4v16a2.5 2.5 0 0 1-2.5 2.5h-4.6v-8H18l.45-3.2H15.4v-2c0-.94.28-1.6 1.64-1.6h1.64V4.8c-.4-.08-1.38-.18-2.54-.18-2.68 0-4.28 1.67-4.28 4.47v2.21H9.15v3.2h2.71v8H4A2.5 2.5 0 0 1 1.5 20V4A2.5 2.5 0 0 1 4 1.5Z"/></svg>Facebook</a></li>
+    <li><a href="https://x.com/rajutalukder70"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 2h6.25l5.18 7.05L19.65 2h2.21l-7.39 8.42L22.95 22h-6.28l-5.62-7.67L4.3 22H2.06L10 12.95ZM5.2 3.62l12.32 16.76h2.23L7.46 3.62Z"/></svg>X</a></li>
+    <li><a href="https://www.instagram.com/rajutalukder70"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.15"><rect x="2.3" y="2.3" width="19.4" height="19.4" rx="5.4"/><circle cx="12" cy="12" r="4.5"/></g><circle cx="17.85" cy="6.18" r="1.36"/></svg>Instagram</a></li>
   </ul>
-</div>
-
-<div class="page__footer-copyright">&copy; {{ site.time | date: '%Y' }} <a href="{{ site.copyright_url | default: site.url }}">{{ site.copyright | default: site.title }}</a>. {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div> -->
-
-<div class="page__footer-follow text-center">
-  <ul class="social-icons d-inline-flex justify-content-center">
-    {% if site.data.ui-text[site.locale].follow_label %}
-      <li><strong>{{ site.data.ui-text[site.locale].follow_label }}</strong></li>
-    {% endif %}
-
-    {% if site.footer.links %}
-      {% for link in site.footer.links %}
-        {% if link.label and link.url %}
-          <li class="mx-2">
-            <a href="{{ link.url }}" rel="nofollow noopener noreferrer">
-              <i class="{{ link.icon | default: 'fas fa-link' }}" aria-hidden="true"></i> {{ link.label }}
-            </a>
-          </li>
-        {% endif %}
-      {% endfor %}
-    {% endif %}
-
-    {% unless site.atom_feed.hide %}
-      <li class="mx-2">
-        <a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}">
-          <i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}
-        </a>
-      </li>
-    {% endunless %}
-  </ul>
-</div>
-
-<div class="page__footer-copyright text-center">
-  &copy; {{ site.time | date: '%Y' }} <a href="{{ site.copyright_url | default: site.url }}">{{ site.copyright | default: site.title }}</a>.
-  {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }}
-  <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp;
-  <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.
+  <p class="rt-rights">&copy; {{ site.time | date: '%Y' }} <a href="{{ '/' | relative_url }}">Raju Talukder</a>.</p>
 </div>

@@ -1,0 +1,18 @@
+{% assign entry = include.entry %}
+{% assign short_title = site.data.rt_titles[entry.url] %}
+{% assign card_title = entry.card_title | default: short_title | default: entry.title %}
+{% assign family = entry.categories | join: " " | downcase %}
+{% assign minutes = entry.content | strip_html | number_of_words | plus: 199 | divided_by: 200 | at_least: 1 %}
+<li class="rt-story" data-post data-family="{{ family | escape }}" data-groups="{{ entry.categories | jsonify | escape }}" data-minutes="{{ minutes }}" data-terms="{{ entry.title | strip_html | escape }} {{ entry.tags | join: ' ' | escape }}">
+  <a class="rt-story-link" href="{{ entry.url | relative_url }}">
+    <span class="rt-post-icon">{% if family contains 'htb-sherlock' %}<svg class="rt-i" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.5"/><path d="m16 16 5 5M6 11h2l1.5-3 1.7 5L13 10h1.5"/></svg>{% elsif family contains 'htb-machine' %}<svg class="rt-i" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="15" rx="2.5"/><path d="m6 8 3 2.5L6 13m6 0h4m-4 5v3m-4 0h8"/></svg>{% else %}<svg class="rt-i" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2.5-10-1.5v14c3.5-1 7.5-.5 10 1.5 2.5-2 6.5-2.5 10-1.5v-14C18 3.5 15 4 12 6Zm0 0v14"/></svg>{% endif %}</span>
+    <div class="rt-story-body">
+      <span class="rt-story-key">{{ entry.categories | join: ' · ' | replace: '-', ' ' | default: 'Article' | escape }}</span>
+      <h3>{{ card_title | strip_html | escape }}</h3>
+    </div>
+    <div class="rt-story-meta"><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%b %-d, %Y' }}</time>
+      <span class="rt-readtime"><svg class="rt-i" aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2.2"/></svg>{{ minutes }} min read</span>
+    </div>
+    <span class="rt-story-arrow"><svg class="rt-i" aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg></span>
+  </a>
+</li>
