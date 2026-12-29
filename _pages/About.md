@@ -96,31 +96,66 @@ related: false
         </p>
       </div>
     </li>
-    <li class="rt-position">
-      <div class="rt-date">
-        <time datetime="2020-09">Sep 2020</time> <span>–</span> <time datetime="2022-09">Sep 2022</time>
-      </div>
-      <div class="rt-role">
-        <div class="rt-role-head">
-          <h3>Junior Research Fellow</h3>
-        </div>
-        <p class="rt-company">Daffodil International University</p>
-        <p class="rt-arrangement">
-          <span>
-            <svg class="rt-i" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            Dhaka, Bangladesh
-          </span>
-          <span>
-            <svg class="rt-i" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2.2"/></svg>
-            Full-time
-          </span>
-          <span>
-            <svg class="rt-i" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h2m4 0h2M8 10h2m4 0h2M8 14h2m4 0h2"/></svg>
-            On-site
-          </span>
-        </p>
-      </div>
-    </li>
+    <!-- Cyber Security Centre, Daffodil International University -->
+
+{% capture rt_csc_details %}
+  <p class="rt-company">
+    Cyber Security Centre, Daffodil International University
+  </p>
+  <p class="rt-arrangement">
+    <span>
+      <svg class="rt-i" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/>
+        <circle cx="12" cy="10" r="2.6"/>
+      </svg>
+      Dhaka, Bangladesh
+    </span>
+    <span>
+      <svg class="rt-i" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="M12 6.5V12l4 2.2"/>
+      </svg>
+      Full-time
+    </span>
+    <span>
+      <svg class="rt-i" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="2" width="16" height="20" rx="2"/>
+        <path d="M9 22v-4h6v4M8 6h2m4 0h2M8 10h2m4 0h2M8 14h2m4 0h2"/>
+      </svg>
+      On-site
+    </span>
+  </p>
+{% endcapture %}
+
+<!-- Cyber Security Engineer -->
+<li class="rt-position">
+  <div class="rt-date">
+    <time datetime="2021-05">May 2021</time>
+    <span>–</span>
+    <time datetime="2022-09">Sep 2022</time>
+  </div>
+  <div class="rt-role">
+    <div class="rt-role-head">
+      <h3>Cyber Security Engineer</h3>
+    </div>
+    {{ rt_csc_details }}
+  </div>
+</li>
+
+<!-- Junior Research Fellow -->
+<li class="rt-position">
+  <div class="rt-date">
+    <time datetime="2020-09">Sep 2020</time>
+    <span>–</span>
+    <time datetime="2021-04">Apr 2021</time>
+  </div>
+  <div class="rt-role">
+    <div class="rt-role-head">
+      <h3>Junior Research Fellow</h3>
+    </div>
+    {{ rt_csc_details }}
+  </div>
+</li>
   </ol>
 </section>
 <!-- Training & Knowledge Sharing -->
