@@ -2,11 +2,10 @@
 layout: default
 ---
 {% if page.collection == 'posts' %}
+  {% comment %}The short label is independent of the original post headline.{% endcomment %}
   {% assign rt_short = site.data.rt_titles[page.url] %}
-  {% assign rt_display = page.article_title | default: page.card_title | default: rt_short | default: page.title %}
-  {% assign rt_parts = rt_display | split: ' — ' %}
-  {% assign rt_title = rt_parts | first | strip_html %}
-  {% assign rt_subtitle = rt_parts | shift | join: ' — ' | strip_html %}
+  {% assign rt_machine = rt_short | split: ' — ' | first | strip %}
+  {% assign rt_machine = page.machine_name | default: rt_machine | strip %}
   {% assign rt_group = page.categories | first %}
   {% assign rt_speed = site.words_per_minute | default: 200 | plus: 0 | at_least: 1 %}
   {% assign rt_minutes = content | strip_html | number_of_words | plus: rt_speed | minus: 1 | divided_by: rt_speed | at_least: 1 %}
@@ -15,12 +14,11 @@ layout: default
   {% assign rt_url = page.url | absolute_url %}
   {% assign rt_blog = '/blogs/' | relative_url %}
   {% assign rt_date = page.last_modified_at | default: page.date %}
-  {% assign rt_length = rt_title | size %}
+  {% assign rt_length = rt_machine | size %}
   <link rel="stylesheet" href="{{ '/assets/css/rt-article.css' | relative_url }}">
   <script defer src="{{ '/assets/js/rt-article.js' | relative_url }}"></script>
   <main id="main" class="rt-reader" tabindex="-1">
     <article id="rt-article" itemscope itemtype="https://schema.org/BlogPosting" data-url="{{ rt_url | escape }}" data-archive="{{ rt_blog | escape }}" data-toc="{{ page.toc }}"{% if page.locale %} lang="{{ page.locale | escape }}"{% endif %}>
-      <meta itemprop="headline" content="{{ page.title | strip_html | escape_once }}">
       <meta itemprop="url" content="{{ rt_url | escape }}">
       <meta itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">
       {% if page.last_modified_at %}<meta itemprop="dateModified" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
@@ -32,8 +30,12 @@ layout: default
             <a href="{{ rt_blog }}"><svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All posts</a>
             {% if rt_group %}<span aria-hidden="true">/</span><a class="ar-category" href="{{ rt_blog }}#{{ rt_group | uri_escape }}">{{ rt_group | replace: '-', ' ' | escape }}</a>{% endif %}
           </div>
-          <h1 id="page-title"{% if rt_length > 22 %} class="ar-long"{% endif %}>{{ rt_title | escape_once }}<span aria-hidden="true"></span></h1>
-          {% if rt_subtitle != empty %}<p class="ar-subtitle">{{ rt_subtitle | escape_once }}</p>{% endif %}
+          {% if rt_machine != blank and rt_machine != page.title %}
+            <p id="page-title"{% if rt_length > 22 %} class="ar-long"{% endif %}>{{ rt_machine | escape }}<span aria-hidden="true"></span></p>
+            <h1 class="ar-subtitle" itemprop="headline">{{ page.title | escape }}</h1>
+          {% else %}
+            <h1 id="page-title" class="ar-long" itemprop="headline">{{ page.title | escape }}</h1>
+          {% endif %}
           <div class="ar-meta">
             <a href="{{ '/about/' | relative_url }}" itemprop="author" itemscope itemtype="https://schema.org/Person">
               <img src="{{ rt_avatar | relative_url }}" width="36" height="36" alt=""><span itemprop="name">{{ rt_author | escape }}</span>
@@ -113,7 +115,7 @@ layout: default
             <div class="ar-share">
               <button type="button" data-copy-link hidden><svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5.5 5.5 0 0 0 8.2.3l2.3-2.5a5.2 5.2 0 0 0-7.4-7.3L11 5.6M14 11a5.5 5.5 0 0 0-8.2-.3l-2.3 2.5a5.2 5.2 0 0 0 7.4 7.3l2.1-2.1"/></svg><span>Copy link</span></button>
               <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ rt_url | url_encode }}" rel="noopener noreferrer" target="_blank" aria-label="Share on LinkedIn">LinkedIn <svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-              <a href="https://twitter.com/intent/tweet?url={{ rt_url | url_encode }}&amp;text={{ page.title | strip_html | url_encode }}" rel="noopener noreferrer" target="_blank" aria-label="Share on X">X <svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://twitter.com/intent/tweet?url={{ rt_url | url_encode }}&amp;text={{ page.title | url_encode }}" rel="noopener noreferrer" target="_blank" aria-label="Share on X">X <svg class="ar-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
             {% endif %}
           </div>
