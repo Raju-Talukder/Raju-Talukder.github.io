@@ -48,7 +48,7 @@ body.layout--single .initial-content { overflow:visible }
 #rt-article #page-title { font-size:clamp(46px,5.4vw,70px); line-height:1.08; font-weight:730; letter-spacing:-.05em; margin:23px 0 0; color:var(--ar-ink); text-wrap:balance }
 #rt-article #page-title:not(.ar-long)>span::after { content:"."; color:var(--ar-mint) }
 #rt-article #page-title.ar-long { font-size:clamp(33px,3.65vw,48px); line-height:1.14; letter-spacing:-.035em }
-#rt-article .ar-subtitle { margin:9px 0 0; font-size:clamp(19px,2vw,26px); letter-spacing:-.022em; line-height:1.38; color:#d5e4f3; text-wrap:pretty }
+#rt-article .ar-subtitle { margin:9px 0 0; font-size:clamp(19px,2vw,26px); letter-spacing:-.022em; line-height:1.38; color:#d5e4f3; text-align:left; white-space:pre-wrap; text-wrap:balance; hyphens:none }
 #rt-article .ar-meta { flex-wrap:wrap; gap:13px 23px; margin:26px 0 0; font-size:14px; line-height:1.44; color:#b9ccde; font-variant-numeric:tabular-nums }
 #rt-article .ar-meta a { color:var(--ar-ink); font-weight:600; gap:11px }
 #rt-article .ar-meta a:hover { color:var(--ar-mint) }
@@ -80,6 +80,16 @@ body.layout--single .initial-content { overflow:visible }
 #rt-article .ar-share .ar-i { width:15px; height:15px }
 /* Markdown and Rouge */
 #rt-article .ar-body { font-size:17.5px; line-height:1.78; color:var(--ar-copy); min-width:0 }
+/* Justify prose at every width. A one-line paragraph is also its final line. */
+#rt-article .ar-body p {
+  text-align:justify;
+  text-align-last:left;
+  text-justify:inter-word;
+  -webkit-hyphens:auto;
+  hyphens:auto;
+  text-wrap:pretty;
+}
+#rt-article .ar-body p :is(code,kbd,samp,a) { -webkit-hyphens:none; hyphens:none }
 #rt-article .ar-body :is(h1,h2,h3,h4,h5,h6),#rt-article .ar-more h2 { position:relative; font-weight:680; line-height:1.28; letter-spacing:-.032em; color:var(--ar-ink); text-wrap:pretty; margin:1.72em 0 .65em; scroll-margin-top:calc(var(--ar-offset) + 15px) }
 #rt-article .ar-body :is(h1,h2),#rt-article .ar-more h2 { font-size:clamp(26px,2.32vw,31px) }
 #rt-article .ar-body h3 { font-size:clamp(21px,1.95vw,25px) }
