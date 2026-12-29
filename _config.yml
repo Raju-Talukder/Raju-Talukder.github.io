@@ -203,29 +203,12 @@ sass:
 permalink: "/:categories/:title/"
 timezone:
 
-# Pagination
-paginate: 5
-paginate_path: "/page:num/"
-
-pagination:
-  debug: false
-  collection: "posts"
-  per_page: 10
-  permalink: "/page/:num/"
-  title: ":title - page :num"
-  limit: 0
-  sort_field: "date"
-  sort_reverse: true
-  category: "posts"
-  tag: ""
-  locale: ""
-  trail:
-    before: 2
-    after: 2
+# Pagination disabled
+# Custom blog listing handles post pagination
 
 # Plugins
 plugins:
-  - "jekyll-paginate"
+  - "jekyll-redirect-from"
   - "jekyll-sitemap"
   - "jekyll-gist"
   - "jekyll-feed"
@@ -233,7 +216,7 @@ plugins:
 
 # GitHub Pages safe-mode whitelist
 whitelist:
-  - "jekyll-paginate"
+  - "jekyll-redirect-from"
   - "jekyll-sitemap"
   - "jekyll-gist"
   - "jekyll-feed"
